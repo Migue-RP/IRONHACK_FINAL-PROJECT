@@ -1,0 +1,2 @@
+Order_ID,Product,Quantity,Price,City
+104,Monitor,12000,Delhi

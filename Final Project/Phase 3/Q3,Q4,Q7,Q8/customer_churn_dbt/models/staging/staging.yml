@@ -1,0 +1,76 @@
+version: 2
+
+sources:
+
+  - name: raw
+    description: "Raw ingestion layer from Snowflake stage load"
+    database: IRONHACK_FP_PHASE4
+    schema: raw
+
+    tables:
+
+      - name: customer_churn_raw
+        description: "Raw customer churn dataset loaded from CSV via Airflow"
+        columns:
+
+          - name: customerID
+            description: "Unique identifier for each customer"
+            tests:
+              - not_null
+              - unique
+
+          - name: gender
+            description: "Customer gender"
+
+          - name: SeniorCitizen
+            description: "Whether the customer is a senior citizen (0/1)"
+
+          - name: tenure
+            description: "Number of months the customer stayed"
+
+          - name: MonthlyCharges
+            description: "Monthly billing amount"
+
+          - name: TotalCharges
+            description: "Total charges billed"
+
+          - name: Churn
+            description: "Target variable indicating churn (Yes/No)"
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: [0, 1]
+
+models:
+
+  - name: stg_customers
+    description: "Cleaned staging table for customer churn dataset"
+    columns:
+
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - not_null
+          - unique
+
+      - name: gender
+        description: "Customer gender"
+
+      - name: senior_citizen
+        description: "Whether customer is senior citizen (0/1)"
+
+      - name: tenure
+        description: "Number of months customer stayed"
+
+      - name: monthly_charges
+        description: "Monthly billing amount"
+
+      - name: total_charges
+        description: "Total amount billed"
+
+      - name: churn
+        description: "Churn label (Yes/No)"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Yes", "No"]

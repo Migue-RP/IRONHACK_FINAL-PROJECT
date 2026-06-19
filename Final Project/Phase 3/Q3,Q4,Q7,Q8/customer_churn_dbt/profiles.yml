@@ -1,0 +1,13 @@
+customer_churn:
+  outputs:
+    dev:
+      account: VYTWKTY-TC76598
+      database: IRONHACK_FP_PHASE4
+      password: xxxxxxxxx
+      role: ACCOUNTADMIN
+      schema: DBTRAW
+      threads: 4
+      type: snowflake
+      user: MIGUERP89
+      warehouse: COMPUTE_WH
+  target: dev

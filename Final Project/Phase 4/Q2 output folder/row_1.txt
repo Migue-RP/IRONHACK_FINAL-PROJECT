@@ -1,0 +1,2 @@
+Order_ID,Product,Quantity,Price,City
+101,Laptop,2500,Paris

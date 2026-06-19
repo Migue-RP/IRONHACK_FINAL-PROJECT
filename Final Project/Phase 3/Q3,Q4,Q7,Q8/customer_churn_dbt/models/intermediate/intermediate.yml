@@ -1,0 +1,26 @@
+version: 2
+
+models:
+
+  - name: int_customer_features
+    description: "Feature engineering layer for churn modeling"
+    columns:
+
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+      - name: tenure_group
+        description: "Bucketed tenure: New / Established / Loyal"
+
+      - name: churn_flag
+        description: "Binary churn indicator (1 = churned, 0 = active)"
+        tests:
+          - accepted_values:
+              arguments: 
+                values: [0, 1]
+
+      - name: monthly_charges
+        tests:
+          - not_null

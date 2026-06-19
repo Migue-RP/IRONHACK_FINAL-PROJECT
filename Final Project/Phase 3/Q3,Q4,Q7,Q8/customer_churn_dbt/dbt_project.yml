@@ -1,0 +1,25 @@
+name: customer_churn_dbt
+version: '1.0.0'
+
+profile: customer_churn
+
+model-paths: ["models"]
+
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+
+models:
+  customer_churn_dbt:
+
+    staging:
+      +materialized: table
+      +schema: STAGING
+
+    intermediate:
+      +materialized: table
+      +schema: INTERMEDIATE
+
+    marts:
+      +materialized: table
+      +schema: MARTS

@@ -1,0 +1,136 @@
+version: 2
+
+models:
+
+  - name: fact_customer_churn
+    description: "Fact table containing one row per customer with churn outcome and billing metrics. Materialized as incremental with merge strategy on customer_id."
+    columns:
+
+      - name: customer_id
+        description: "Unique customer identifier — primary key and merge key"
+        tests:
+          - not_null
+          - unique
+
+      - name: tenure
+        description: "Number of months the customer has been with the company"
+        tests:
+          - not_null
+
+      - name: monthly_charges
+        description: "Monthly billing amount in USD"
+        tests:
+          - not_null
+
+      - name: total_charges
+        description: "Cumulative total billed to the customer"
+
+      - name: contract
+        description: "Contract type (Month-to-month, One year, Two year)"
+
+      - name: internetservice
+        description: "Internet service provider type (DSL, Fiber optic, No)"
+
+      - name: tenure_group
+        description: "Bucketed tenure segment derived from intermediate layer (New / Established / Loyal)"
+        tests:
+          - accepted_values:
+              values: ["New", "Established", "Loyal"]
+
+      - name: churn_flag
+        description: "Binary churn indicator (1 = churned, 0 = active)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+      - name: loaded_at
+        description: "Timestamp when the record was last loaded into the mart"
+        tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer demographic dimension table with tenure segmentation"
+    columns:
+
+      - name: customer_id
+        description: "Unique customer identifier — primary key"
+        tests:
+          - not_null
+          - unique
+
+      - name: gender
+        description: "Customer gender (Male / Female)"
+        tests:
+          - accepted_values:
+              arguments: 
+                values: ["Male", "Female"]
+
+      - name: senior_citizen
+        description: "Whether the customer is a senior citizen (1 = Yes, 0 = No)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: [0, 1]
+
+      - name: tenure_group
+        description: "Bucketed tenure segment (New / Established / Loyal)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["New", "Established", "Loyal"]
+
+  - name: dim_contract
+    description: "Distinct combinations of contract type, payment method, and internet service. Note: lacks a surrogate key — consider adding one for reliable joins to the fact table."
+    columns:
+
+      - name: contract
+        description: "Contract type (Month-to-month, One year, Two year)"
+        tests:
+          - not_null
+
+      - name: paymentmethod
+        description: "Payment method used by the customer (e.g. Electronic check, Bank transfer)"
+        tests:
+          - not_null
+
+      - name: internetservice
+        description: "Internet service type (DSL, Fiber optic, No)"
+        tests:
+          - not_null
+
+  - name: dim_services
+    description: "Service subscription dimension — one row per customer listing all active services"
+    columns:
+
+      - name: customer_id
+        description: "Unique customer identifier — primary key"
+        tests:
+          - not_null
+          - unique
+
+      - name: phoneservice
+        description: "Whether the customer has phone service (Yes / No)"
+
+      - name: multiplelines
+        description: "Whether the customer has multiple phone lines (Yes / No / No phone service)"
+
+      - name: onlinesecurity
+        description: "Online security add-on (Yes / No / No internet service)"
+
+      - name: onlinebackup
+        description: "Online backup add-on (Yes / No / No internet service)"
+
+      - name: deviceprotection
+        description: "Device protection add-on (Yes / No / No internet service)"
+
+      - name: techsupport
+        description: "Tech support add-on (Yes / No / No internet service)"
+
+      - name: streamingtv
+        description: "TV streaming service (Yes / No / No internet service)"
+
+      - name: streamingmovies
+        description: "Movie streaming service (Yes / No / No internet service)"
